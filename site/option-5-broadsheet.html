@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parul Kumar · AI engineer</title>
+<meta name="description" content="Parul Kumar, AI engineer working on small, efficient language models, reliable agents and evaluation in Hindi and Hinglish.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --paper:#1C1813; --paper2:#26201A; --ink:#EDE3CF; --muted:#B8AB93; --rule:#4A4033; --accent:#D9826F; --accent2:#B79A6A;
+    --black:"UnifrakturMaguntia","Old English Text MT",serif;
+    --display:"Instrument Serif",Georgia,serif; --serif:"Source Serif 4",Georgia,serif;
+    color-scheme:dark;
+  }
+  html[data-paper="light"]{--paper:#F1E8D6; --paper2:#E9DDC5; --ink:#1E1A15; --muted:#5E5446; --rule:#B9AB90; --accent:#7A1F1A; --accent2:#8C6A3A; color-scheme:light}
+  *{box-sizing:border-box}
+  html{background:var(--paper2);color:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font:400 17px/1.55 var(--serif);
+    background:
+      radial-gradient(ellipse at center, transparent 60%, rgba(80,55,20,.06) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .045 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E"),
+      var(--paper);
+    background-attachment:fixed,scroll,scroll}
+  p,li,dd{text-wrap:pretty;hanging-punctuation:first}
+  a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule)}
+  a:hover,a:focus-visible{text-decoration-color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .sc{font:600 11.5px/1.4 var(--serif);text-transform:uppercase;letter-spacing:.14em}
+  .num{font-variant-numeric:lining-nums tabular-nums}
+
+  .sheet{position:relative;max-width:1180px;margin:0 auto;padding:22px clamp(14px,3.5vw,40px) 40px}
+
+  /* plain-view toggle */
+  .plain{position:absolute;top:12px;right:12px;z-index:5;font:600 11px/1 var(--serif);text-transform:uppercase;letter-spacing:.12em;background:var(--paper);border:1px solid var(--ink);padding:8px 10px;text-decoration:none}
+
+  /* nameplate */
+  .nameplate{display:grid;grid-template-columns:170px 1fr 170px;align-items:center;gap:16px;padding-bottom:6px}
+  .ear{border:1px solid var(--ink);padding:8px 10px;text-align:center;font-size:12.5px;line-height:1.35}
+  .ear b{display:block;font:600 10.5px/1.3 var(--serif);text-transform:uppercase;letter-spacing:.14em;margin-bottom:3px;color:var(--accent)}
+  h1{margin:0;text-align:center;font:400 clamp(44px,7vw,100px)/1 var(--black);letter-spacing:.005em;white-space:nowrap}
+  .motto{text-align:center;font:italic 400 17px/1.3 var(--display);margin:2px 0 10px;color:var(--muted)}
+  .dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:6px 2px}
+  .index{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:8px 0;border-bottom:1px solid var(--ink);font:400 15px/1.4 var(--display)}
+  .index a{text-decoration:none}
+  .index a:hover{text-decoration:underline}
+  .index span{color:var(--accent);margin-right:5px}
+
+  /* section heads */
+  .flag{display:flex;align-items:center;gap:14px;margin:34px 0 16px}
+  .flag::before,.flag::after{content:"";flex:1;border-top:1px solid var(--ink)}
+  .flag h2{margin:0;font:400 30px/1 var(--display);text-align:center}
+  .flag .orn{color:var(--accent);font-size:18px}
+
+  /* front page */
+  .front{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--ink);margin-top:18px}
+  .lead{padding:0 26px 22px 0;border-right:1px solid var(--rule)}
+  .kicker{color:var(--accent);margin:0 0 6px}
+  .lead h3{font:400 clamp(32px,3.7vw,48px)/1.02 var(--display);margin:0 0 12px;letter-spacing:-.01em}
+  .deck{font:italic 400 20px/1.35 var(--display);margin:0 0 14px;color:var(--muted)}
+  .glance{display:grid;grid-template-columns:auto auto 1fr;gap:10px 22px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;margin:0 0 12px}
+  .glance a{display:flex;gap:10px;align-items:baseline;text-decoration:none}
+  .glance a b{font:400 38px/.9 var(--display);font-weight:400}
+  .glance a b small{font-size:20px;color:var(--muted)}
+  .glance a span{font-size:13px;line-height:1.3;color:var(--muted);max-width:15ch}
+  .glance .links{justify-content:flex-end;margin:0}
+  .byline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;margin:0 0 14px;color:var(--muted)}
+  .cols2{columns:2;column-gap:26px;column-rule:1px solid var(--rule)}
+  .cols2 p{margin:0 0 10px}
+  .dropcap::first-letter{float:left;font:400 66px/.8 var(--display);padding:6px 8px 0 0;color:var(--accent)}
+
+  .portrait-col{padding:0 0 22px 26px}
+  figure.portrait{margin:0}
+  .frame{position:relative;border:1px solid var(--ink);padding:8px;background:var(--paper2);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--ink)}
+  .photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:#9C8565}
+  .photo .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+  .photo[data-src="placeholder"] .clip{display:none}
+  .photo:not([data-src="placeholder"]) svg{visibility:hidden}
+  .photo svg,.photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .photo video{filter:sepia(.75) contrast(1.05) brightness(.95)}
+  .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(40,25,8,.45) 100%);mix-blend-mode:multiply}
+  .grain{position:absolute;inset:-20%;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%271.2%27 numOctaves=%272%27/%3E%3CfeColorMatrix values=%270 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .5 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23g%29%27/%3E%3C/svg%3E");
+    animation:grain 1.2s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
+  /* placeholder sitter motion: a breath, a glance, a returning tilt */
+  .sitter{transform-origin:50% 95%;animation:breathe 4.2s ease-in-out infinite}
+  .head{transform-origin:50% 80%;animation:glance 4.2s ease-in-out infinite}
+  .flicker{opacity:0;animation:flicker 4.2s linear infinite}
+  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.018)}}
+  @keyframes glance{0%,18%{transform:rotate(0) translateX(0)}32%,52%{transform:rotate(-4deg) translateX(-3px)}66%,100%{transform:rotate(0) translateX(0)}}
+  @keyframes flicker{0%,100%{opacity:.0}47%{opacity:.0}50%{opacity:.18}53%{opacity:.04}56%{opacity:.12}60%{opacity:0}}
+  .paused .sitter,.paused .head,.paused .flicker,.paused .grain{animation-play-state:paused}
+  .ptoggle{position:absolute;right:16px;bottom:16px;z-index:2;font:600 10.5px/1 var(--serif);text-transform:uppercase;letter-spacing:.12em;background:rgba(241,232,214,.88);color:#1E1A15;border:1px solid #1E1A15;padding:6px 8px;cursor:pointer}
+  figcaption{font:italic 400 14.5px/1.4 var(--serif);margin-top:8px;color:var(--muted)}
+  figcaption b{font-style:normal;color:var(--ink)}
+  .placeholder-note{display:inline-block;margin-top:6px;font:600 10.5px/1.3 var(--serif);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);border:1px dashed var(--accent);padding:3px 6px}
+
+  /* stories grid */
+  .stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+  .story{padding:18px 22px 20px;border-left:1px solid var(--rule)}
+  .story:first-child{border-left:0;padding-left:0}
+  .story:last-child{padding-right:0}
+  .story h4{font:400 26px/1.08 var(--display);margin:0 0 8px}
+  .story p{margin:0 0 9px;font-size:16px}
+  .story time{display:block;color:var(--accent);margin-bottom:6px}
+
+  /* figures (evidence) */
+  .stat{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0 10px;margin:12px 0 10px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+  .stat b{font:400 52px/.9 var(--display);font-weight:400}
+  .stat b small{font-size:26px;color:var(--muted)}
+  .stat span{font-size:13px;line-height:1.35;color:var(--muted)}
+  .stat span strong{display:block;color:var(--ink);font-weight:600}
+
+  /* engineering columns */
+  .eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .eng article{padding:0 22px;border-left:1px solid var(--rule)}
+  .eng article:first-child{border-left:0;padding-left:0}
+  .eng article:last-child{padding-right:0}
+  .eng h4{font:400 28px/1.05 var(--display);margin:0 0 6px}
+  .eng .meta{font:italic 400 14px/1.4 var(--serif);color:var(--muted);margin:0 0 10px}
+  .eng p{margin:0 0 9px;font-size:16px}
+
+  /* research desk */
+  .desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0}
+  .desk > div{padding-right:26px}
+  .desk > div + div{padding:0 0 0 26px;border-left:1px solid var(--rule)}
+  .desk h4{font:400 30px/1.05 var(--display);margin:0 0 8px}
+  .desk p{margin:0 0 10px}
+  .cite b{font-weight:600}
+  blockquote{grid-column:1/-1;margin:20px 0 0;padding:16px 0;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);text-align:center}
+  blockquote p{font:italic 400 clamp(26px,3.4vw,40px)/1.15 var(--display);margin:0 auto 8px;max-width:26em}
+
+  /* editor's column */
+  .editor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .editor > div{padding:0 22px;border-left:1px solid var(--rule)}
+  .editor > div:first-child{border-left:0;padding-left:0}
+  .editor > div:last-child{padding-right:0}
+  .editor h4{font:400 24px/1.1 var(--display);margin:0 0 10px}
+  .qs{margin:0;padding:0;list-style:none}
+  .qs li{font:italic 400 18px/1.4 var(--display);padding:8px 0;border-top:1px dotted var(--rule)}
+  .qs li:first-child{border-top:0;padding-top:0}
+  .rules{margin:0;padding:0;list-style:none}
+  .rules li{font-size:15.5px;padding:7px 0;border-top:1px dotted var(--rule)}
+  .rules li:first-child{border-top:0;padding-top:0}
+  .rules b{font-weight:600}
+  .now{margin:0;font-size:15.5px}
+  .now dt{color:var(--accent);margin-top:8px}
+  .now dt:first-child{margin-top:0}
+  .now dd{margin:2px 0 0}
+
+  /* lower band: credentials / personal / classifieds */
+  .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);gap:26px;margin-top:8px}
+  .box{border:1px solid var(--ink);padding:14px 16px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--ink)}
+  .box h4{font:400 24px/1.1 var(--display);margin:0 0 10px;text-align:center}
+  .box h4::after{content:"❦";display:block;font-size:14px;color:var(--accent);margin-top:4px}
+  .box p,.box li,.box dd{font-size:15px}
+  .box ul{margin:0;padding:0;list-style:none}
+  .box li{padding:6px 0;border-top:1px dotted var(--rule)}
+  .box li:first-child{border-top:0;padding-top:0}
+  .skills{margin:12px 0 0}
+  .skills dt{color:var(--accent);margin-top:6px}
+  .skills dd{margin:0}
+  .personal{columns:2;column-gap:22px;column-rule:1px solid var(--rule)}
+  .personal div{break-inside:avoid;margin-bottom:12px}
+  .personal p{margin:0;font-size:15.5px}
+  .personal .sc{color:var(--accent);display:block;margin-bottom:3px}
+  .classified{text-align:center}
+  .classified .sit{font:400 15px/1.5 var(--serif)}
+  .classified .sit li{border-top:1px dotted var(--rule)}
+  .poster{display:block;width:100%;max-width:220px;height:auto;margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+  .classified .apply{margin:12px 0 0;font:italic 400 16px/1.4 var(--display)}
+
+  /* letters / colophon */
+  .letters{margin-top:30px;border-top:4px double var(--ink);padding:16px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+  .letters p{margin:0;font:italic 400 20px/1.4 var(--display);max-width:46ch}
+  .letters .sig{font:400 34px/1 var(--black);color:var(--accent);display:block;margin-top:8px}
+  .links{display:flex;flex-wrap:wrap;gap:4px 16px}
+  .colophon{border-top:1px solid var(--ink);padding:8px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--muted)}
+
+  @media (max-width:980px){
+    .nameplate{grid-template-columns:1fr} .ear{display:none}
+    .plain{position:static;display:block;width:max-content;margin:0 auto 10px}
+    .front,.desk{grid-template-columns:minmax(0,1fr)}
+    .lead{padding-right:0;border-right:0}
+    .portrait-col{padding:0 0 22px;order:-1;max-width:300px;margin:0 auto;width:100%}
+    .desk > div{padding-right:0} .desk > div + div{padding:18px 0 0;border-left:0;border-top:1px solid var(--rule);margin-top:10px}
+    .stories,.eng,.editor{grid-template-columns:minmax(0,1fr)}
+    .story,.eng article,.editor > div{padding:16px 0;border-left:0;border-top:1px solid var(--rule)}
+    .story:first-child,.eng article:first-child,.editor > div:first-child{border-top:0}
+    .lower{grid-template-columns:minmax(0,1fr)}
+    .letters{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:620px){
+    .cols2,.personal{columns:1}
+    .glance{grid-template-columns:1fr} .glance .links{justify-content:flex-start}
+    .dateline{justify-content:center;text-align:center}
+    body{font-size:16.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .portrait:not(.run) .sitter,.portrait:not(.run) .head,.portrait:not(.run) .flicker,.portrait:not(.run) .grain{animation-play-state:paused}
+  }
+  @media print{
+    :root{--paper:#fff;--paper2:#fff}
+    body{background:#fff} .plain,.ptoggle,.grain,.index{display:none}
+    .story,.eng article,.box,blockquote{break-inside:avoid}
+  }
+
+  /* ---------- type pairings (prototype, ?font=) ---------- */
+  :root{--scf:var(--serif);--orn:"❦"}
+  .sc{font-family:var(--scf)}
+  h1{text-shadow:0 0 .7px currentColor}
+  html[data-font="1"]{--black:"Pirata One",serif;--display:"IM Fell English",Georgia,serif;--scf:"Alegreya SC",serif}
+  html[data-font="2"]{--black:"Grenze Gotisch",serif;--display:"Cormorant Garamond",Georgia,serif;--serif:"EB Garamond",Georgia,serif;--scf:"Spectral SC",serif}
+  html[data-font="2"] h3,html[data-font="2"] h4,html[data-font="2"] .flag h2,html[data-font="2"] blockquote p{font-weight:600}
+  html[data-font="2"] body{font-size:18px}
+  html[data-font="3"]{--display:"IM Fell DW Pica",Georgia,serif;--serif:"Libre Baskerville",Georgia,serif;--scf:"Vollkorn SC",serif}
+  html[data-font="3"] body{font-size:15.5px;line-height:1.6}
+  html[data-font]:not([data-font="0"]) h3,html[data-font]:not([data-font="0"]) h4{text-shadow:0 0 .4px currentColor}
+
+  /* ---------- seasonal & festival editions ---------- */
+  .orn::before{content:var(--orn)}
+  .box h4::after{content:var(--orn)}
+  .initial{position:relative;display:inline-block}
+  .cap,.diya,.flecks{display:none;position:absolute;pointer-events:none}
+  html[data-edition="winter"]{--orn:"❄"}
+  html[data-edition="summer"]{--orn:"☀"}
+  html[data-edition="monsoon"]{--orn:"☂"}
+  html[data-edition="autumn"]{--orn:"❦"}
+  html[data-edition="christmas"]{--orn:"✶"}
+  html[data-edition="newyear"]{--orn:"✦"}
+  html[data-edition="diwali"]{--orn:"✺"}
+  html[data-edition="holi"]{--orn:"✿"}
+  html[data-edition="eid"]{--orn:"☾"}
+  html[data-edition="pongal"],html[data-edition="onam"]{--orn:"❀"}
+  html[data-edition="navratri"],html[data-edition="ganesh"],html[data-edition="rakhi"]{--orn:"✿"}
+  html[data-edition="republic"],html[data-edition="independence"]{--orn:"✦"}
+  html[data-edition="republic"] .dateline,html[data-edition="independence"] .dateline{border-image:linear-gradient(90deg,#FF9933 33.3%,#F6EDE0 33.3% 66.6%,#138808 66.6%) 1;border-top-width:4px;border-top-style:solid}
+  html[data-edition="gandhi"]{--orn:"✦"}
+  /* Christmas: one small cap perched on the masthead's first letter */
+  html[data-edition="christmas"] .cap{display:block;width:.62em;left:-.16em;top:-.30em;transform:rotate(-20deg)}
+  /* Diwali: an engraved diya beside the masthead */
+  html[data-edition="diwali"] .diya{display:block;width:.42em;right:-.55em;bottom:.1em}
+  /* Holi: a few colour flecks */
+  html[data-edition="holi"] .flecks{display:block;inset:-.25em -.4em auto auto;width:1.1em}
+  /* Winter & Christmas: frost on the portrait frame */
+  html[data-edition="winter"] .frame,html[data-edition="christmas"] .frame{box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--ink),inset 0 0 24px rgba(160,190,220,.35)}
+  .snow{display:none;position:absolute;inset:0 0 auto 0;height:260px;overflow:hidden;pointer-events:none}
+  html[data-edition="christmas"] .snow,html[data-edition="winter"] .snow{display:block}
+  .snow i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.35;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(18px,270px)}}
+  @media (prefers-reduced-motion:reduce){.snow{display:none!important}}
+  @media print{.snow,.cap,.diya,.flecks{display:none!important}}
+
+  .tuner{position:fixed;left:12px;bottom:12px;z-index:9;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);padding:10px 12px;font:600 11px/1.3 var(--serif);text-transform:uppercase;letter-spacing:.08em}
+  .tuner[hidden]{display:none}
+  .tuner b{color:var(--accent)} .tuner summary{cursor:pointer} .tuner[open] summary{margin-bottom:4px}
+  .tuner label{display:flex;flex-direction:column;gap:3px}
+  .tuner select{font:400 14px/1.2 Georgia,serif;text-transform:none;letter-spacing:0;padding:3px;background:var(--paper2);color:var(--ink);border:1px solid var(--rule)}
+  .tuner{min-width:236px;max-height:calc(100vh - 24px);overflow:auto}
+  .tuner fieldset{border:0;border-top:1px solid var(--rule);margin:6px 0 0;padding:8px 0 0;display:flex;flex-direction:column;gap:7px}
+  .tuner legend{color:var(--accent);padding:0;float:left;width:100%;margin-bottom:2px}
+  .tuner label span{display:flex;justify-content:space-between}
+  .tuner output{font:400 13px/1 Georgia,serif;text-transform:none;letter-spacing:0}
+  .tuner input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+  @media print{.tuner{display:none}}
+
+  /* ---------- weather layer & decorations ---------- */
+  .fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+  .fxbtn{position:fixed;right:12px;bottom:12px;z-index:9;font:600 11px/1 var(--serif);text-transform:uppercase;letter-spacing:.1em;background:var(--paper2);color:var(--ink);border:1px solid var(--ink);padding:9px 11px;cursor:pointer}
+  .garland{display:none;position:absolute;left:0;right:0;top:0;height:44px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2244%22%3E%3Cpath d=%22M0 6 Q80 46 160 6%22 fill=%22none%22 stroke=%22%231E4A27%22 stroke-width=%227%22/%3E%3Cellipse cx=%2214%22 cy=%2213%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%2830 14 13%29%22 fill=%22%232F6B3A%22/%3E%3Cellipse cx=%2226%22 cy=%2219%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%2822 26 19%29%22 fill=%22%2324552E%22/%3E%3Cellipse cx=%2240%22 cy=%2223%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%2812 40 23%29%22 fill=%22%232F6B3A%22/%3E%3Cellipse cx=%2254%22 cy=%2227%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%288 54 27%29%22 fill=%22%2324552E%22/%3E%3Cellipse cx=%2268%22 cy=%2229%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%282 68 29%29%22 fill=%22%232F6B3A%22/%3E%3Cellipse cx=%2292%22 cy=%2229%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%28-2 92 29%29%22 fill=%22%2324552E%22/%3E%3Cellipse cx=%22106%22 cy=%2227%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%28-8 106 27%29%22 fill=%22%232F6B3A%22/%3E%3Cellipse cx=%22120%22 cy=%2223%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%28-12 120 23%29%22 fill=%22%2324552E%22/%3E%3Cellipse cx=%22134%22 cy=%2219%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%28-22 134 19%29%22 fill=%22%232F6B3A%22/%3E%3Cellipse cx=%22146%22 cy=%2213%22 rx=%227%22 ry=%223.2%22 transform=%22rotate%28-30 146 13%29%22 fill=%22%2324552E%22/%3E%3Cpath d=%22M0 6 l-14 -2 l4 4 l-6 3 l7 1 l-1 6 l10 -10z%22 fill=%22%231F5A2C%22/%3E%3Cpath d=%22M0 6 l14 -2 l-4 4 l6 3 l-7 1 l1 6 l-10 -10z%22 fill=%22%232F6B3A%22/%3E%3Ccircle cx=%22-3%22 cy=%229%22 r=%223%22 fill=%22%23C0283A%22/%3E%3Ccircle cx=%223%22 cy=%229%22 r=%223%22 fill=%22%23A51F30%22/%3E%3Ccircle cx=%220%22 cy=%225%22 r=%223%22 fill=%22%23D8344A%22/%3E%3Cpath d=%22M160 6 l-14 -2 l4 4 l-6 3 l7 1 l-1 6 l10 -10z%22 fill=%22%231F5A2C%22/%3E%3Cpath d=%22M160 6 l14 -2 l-4 4 l6 3 l-7 1 l1 6 l-10 -10z%22 fill=%22%232F6B3A%22/%3E%3Ccircle cx=%22157%22 cy=%229%22 r=%223%22 fill=%22%23C0283A%22/%3E%3Ccircle cx=%22163%22 cy=%229%22 r=%223%22 fill=%22%23A51F30%22/%3E%3Ccircle cx=%22160%22 cy=%225%22 r=%223%22 fill=%22%23D8344A%22/%3E%3C/svg%3E") repeat-x 0 0/160px 44px}
+  .garland::before,.garland::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2244%22%3E%3Cellipse cx=%2240%22 cy=%2225%22 rx=%223%22 ry=%224.4%22 fill=%22%23FFD36B%22/%3E%3Cellipse cx=%22120%22 cy=%2225%22 rx=%223%22 ry=%224.4%22 fill=%22%23FF7A6B%22/%3E%3C/svg%3E") repeat-x 0 0/160px 44px;animation:twinkle 1.6s ease-in-out infinite alternate}
+  .garland::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2244%22%3E%3Cellipse cx=%2280%22 cy=%2230%22 rx=%223%22 ry=%224.4%22 fill=%22%239FE3A8%22/%3E%3Cellipse cx=%2260%22 cy=%2229%22 rx=%222.6%22 ry=%224%22 fill=%22%238FC8FF%22/%3E%3Cellipse cx=%22100%22 cy=%2229%22 rx=%222.6%22 ry=%224%22 fill=%22%23FFD36B%22/%3E%3C/svg%3E");animation-delay:-.8s}
+  @keyframes twinkle{from{opacity:.25}to{opacity:1;filter:drop-shadow(0 0 4px rgba(255,220,140,.9))}}
+  html[data-edition="christmas"] .garland{display:block}
+  html[data-edition="christmas"] .sheet{padding-top:58px}
+  html[data-edition="christmas"] .plain{top:52px}
+  html[data-edition="winter"] :is(.ear,.box,.frame,.dateline),html[data-edition="christmas"] :is(.ear,.box,.frame,.dateline){position:relative}
+  html[data-edition="winter"] :is(.ear,.box,.frame,.dateline)::before,html[data-edition="christmas"] :is(.ear,.box,.frame,.dateline)::before{content:"";position:absolute;left:-4px;right:-4px;top:-11px;height:13px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2213%22%3E%3Cpath d=%22M0 13 L0 8 Q10 1 22 6 Q34 0 48 5 Q60 -1 74 5 Q88 1 100 6 Q112 2 120 8 L120 13Z%22 fill=%22%23F4F7FB%22/%3E%3C/svg%3E") repeat-x 0 0/120px 13px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+  html[data-edition="winter"] .dateline::before,html[data-edition="christmas"] .dateline::before{top:-14px}
+  html[data-edition="winter"] .motto,html[data-edition="christmas"] .motto{margin-bottom:18px}
+  html[data-edition="christmas"] .frame::after{content:"";position:absolute;left:-20px;top:-22px;width:74px;height:60px;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2274%22 height=%2260%22%3E%3Cpath d=%22M30 30 C10 22 6 8 2 6 C8 14 4 18 8 22 C4 24 6 28 2 32 C10 30 18 36 30 30z%22 fill=%22%231F5A2C%22/%3E%3Cpath d=%22M34 30 C52 18 66 22 72 16 C66 24 70 28 66 32 C70 36 66 38 70 44 C60 38 50 42 34 30z%22 fill=%22%232F6B3A%22/%3E%3Ccircle cx=%2230%22 cy=%2234%22 r=%225%22 fill=%22%23C0283A%22/%3E%3Ccircle cx=%2239%22 cy=%2235%22 r=%225%22 fill=%22%23A51F30%22/%3E%3Ccircle cx=%2234%22 cy=%2227%22 r=%225%22 fill=%22%23D8344A%22/%3E%3Ccircle cx=%2232%22 cy=%2225%22 r=%221.5%22 fill=%22%23fff%22 opacity=%22.6%22/%3E%3C/svg%3E") no-repeat}
+  html[data-edition="autumn"] .frame{position:relative}
+  html[data-edition="autumn"] .frame::after{content:"";position:absolute;right:-14px;top:-16px;width:60px;height:50px;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2250%22%3E%3Cg transform=%22rotate%28-35 30 25%29%22%3E%3Cpath d=%22M30 4 Q50 25 30 46 Q10 25 30 4Z%22 fill=%22%23B5651D%22/%3E%3Cpath d=%22M30 4 L30 50%22 stroke=%22%236E3A10%22 stroke-width=%221.2%22/%3E%3C/g%3E%3Cg transform=%22rotate%2825 40 30%29%22%3E%3Cpath d=%22M40 14 Q54 30 40 46 Q26 30 40 14Z%22 fill=%22%238A3B12%22 opacity=%22.9%22/%3E%3C/g%3E%3C/svg%3E") no-repeat}
+  html[data-edition="diwali"] .dateline{position:relative}
+  html[data-edition="diwali"] .dateline::before{content:"";position:absolute;left:0;right:0;top:-24px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2284%22 height=%2222%22%3E%3Cpath d=%22M28 15 H56 C55 19 49 22 42 22 C35 22 29 19 28 15Z%22 fill=%22%239A561C%22/%3E%3Cpath d=%22M30 15 H54%22 stroke=%22%23E8B04A%22 stroke-width=%221%22/%3E%3Cpath d=%22M42 2 C46 7 46 11 42 13 C38 11 38 7 42 2Z%22 fill=%22%23F2A93B%22/%3E%3Cpath d=%22M42 6 C44 9 44 11 42 12 C40 11 40 9 42 6Z%22 fill=%22%23FFE59A%22/%3E%3C/svg%3E") repeat-x 0 0/84px 22px;animation:flame 1.7s ease-in-out infinite alternate}
+  html[data-edition="diwali"] .motto{margin-bottom:30px}
+  @keyframes flame{from{opacity:.8}to{opacity:1;filter:drop-shadow(0 0 5px rgba(255,170,60,.85))}}
+  html[data-edition="monsoon"] .photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22250%22%3E%3Cellipse cx=%2266.5%22 cy=%2241.2%22 rx=%224.9%22 ry=%225.8%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2264.8%22 cy=%2239.2%22 r=%221.2%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M66.5 46.6 q1 14 0 29%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%2274.5%22 cy=%2218.9%22 rx=%224.3%22 ry=%225.1%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2273.0%22 cy=%2217.2%22 r=%221.1%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M74.5 23.6 q1 14 0 26%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%2218.3%22 cy=%2226.8%22 rx=%223.9%22 ry=%224.6%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2216.9%22 cy=%2225.2%22 r=%221.0%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%2228.5%22 cy=%2258.6%22 rx=%224.8%22 ry=%225.7%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2226.8%22 cy=%2256.6%22 r=%221.2%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22114.6%22 cy=%22100.2%22 rx=%226.4%22 ry=%227.5%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22112.4%22 cy=%2297.6%22 r=%221.6%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M114.6 107.2 q1 14 0 37%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%2260.0%22 cy=%2239.6%22 rx=%222.5%22 ry=%223.0%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2259.1%22 cy=%2238.6%22 r=%220.6%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22160.1%22 cy=%2248.4%22 rx=%224.6%22 ry=%225.4%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22158.4%22 cy=%2246.5%22 r=%221.2%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%2275.8%22 cy=%22136.5%22 rx=%222.3%22 ry=%222.7%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2275.0%22 cy=%22135.5%22 r=%220.6%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M75.8 139.0 q1 14 0 21%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%220.6%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%22134.3%22 cy=%22107.6%22 rx=%223.4%22 ry=%224.0%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22133.1%22 cy=%22106.3%22 r=%220.9%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%2291.1%22 cy=%2276.9%22 rx=%225.6%22 ry=%226.6%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2289.2%22 cy=%2274.7%22 r=%221.4%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%2251.4%22 cy=%22142.9%22 rx=%224.4%22 ry=%225.1%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2249.9%22 cy=%22141.1%22 r=%221.1%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22143.6%22 cy=%2274.1%22 rx=%226.4%22 ry=%227.6%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22141.4%22 cy=%2271.5%22 r=%221.6%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M143.6 81.2 q1 14 0 26%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%22148.9%22 cy=%2241.5%22 rx=%224.2%22 ry=%225.0%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22147.4%22 cy=%2239.8%22 r=%221.1%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M148.9 46.1 q1 14 0 32%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%22150.3%22 cy=%22142.5%22 rx=%225.9%22 ry=%227.0%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22148.2%22 cy=%22140.2%22 r=%221.5%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22137.1%22 cy=%22147.6%22 rx=%224.6%22 ry=%225.4%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22135.5%22 cy=%22145.8%22 r=%221.2%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22164.6%22 cy=%22231.7%22 rx=%224.1%22 ry=%224.9%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22163.1%22 cy=%22230.1%22 r=%221.0%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%2216.5%22 cy=%22173.4%22 rx=%224.9%22 ry=%225.8%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2214.8%22 cy=%22171.4%22 r=%221.2%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22161.2%22 cy=%2273.3%22 rx=%223.7%22 ry=%224.4%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22159.9%22 cy=%2271.8%22 r=%220.9%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%229.3%22 cy=%22115.8%22 rx=%222.8%22 ry=%223.3%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%228.3%22 cy=%22114.7%22 r=%220.7%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M9.3 118.8 q1 14 0 17%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%220.8%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cellipse cx=%22151.0%22 cy=%2236.0%22 rx=%223.1%22 ry=%223.7%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22149.9%22 cy=%2234.8%22 r=%220.8%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22170.6%22 cy=%2224.3%22 rx=%224.0%22 ry=%224.7%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22169.2%22 cy=%2222.7%22 r=%221.0%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cellipse cx=%22172.8%22 cy=%22201.6%22 rx=%225.9%22 ry=%226.9%22 fill=%22rgba%28255,255,255,.10%29%22 stroke=%22rgba%28255,255,255,.38%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22170.8%22 cy=%22199.3%22 r=%221.5%22 fill=%22rgba%28255,255,255,.6%29%22/%3E%3Cpath d=%22M172.8 208.1 q1 14 0 26%22 stroke=%22rgba%28255,255,255,.11%29%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/svg%3E") 0 0/200px 250px}
+  @media (prefers-reduced-motion:reduce){.garland::before,.garland::after,html[data-edition="diwali"] .dateline::before{animation:none;opacity:1}}
+  @media print{.fx,.fxbtn,.garland,.tuner{display:none!important}}
+
+  /* ---------- edition themes (palettes researched with Codex; dark by default) ---------- */
+  html[data-edition="winter"]{--paper:#151E2A;--paper2:#202D3B;--ink:#F2EBDD;--muted:#B5C3D1;--rule:#4B6076;--accent:#B7D9F5;--accent2:#779AB9;--fx1:#F2F6FF;--fx2:#B7D9F5;--fx3:#779AB9;--halo:rgba(183,217,245,.09);--glow:transparent}
+  html[data-edition="winter"][data-paper="light"]{--paper:#EEF3F6;--paper2:#DDE8EF;--ink:#202D3B;--muted:#42586A;--rule:#9CB0BF;--accent:#255578;--accent2:#6488A4}
+  html[data-edition="christmas"]{--paper:#11261C;--paper2:#1B3527;--ink:#F5E9D7;--muted:#C0C9AE;--rule:#45634F;--accent:#FF9C9E;--accent2:#99BA84;--fx1:#FFFFFF;--fx2:#F2F6FF;--fx3:#F5D8A0;--halo:rgba(245,216,160,.12);--glow:rgba(255,156,158,.06)}
+  html[data-edition="christmas"][data-paper="light"]{--paper:#F0F3E6;--paper2:#E0E9D4;--ink:#203125;--muted:#495C49;--rule:#A8B79C;--accent:#8D2639;--accent2:#537B48}
+  html[data-edition="newyear"]{--paper:#20172D;--paper2:#30243E;--ink:#F4EBE0;--muted:#C7B8D1;--rule:#625275;--accent:#D8C1FF;--accent2:#E7CB8C;--fx1:#D8C1FF;--fx2:#E7CB8C;--fx3:#F4EBE0;--halo:rgba(231,203,140,.09);--glow:transparent}
+  html[data-edition="newyear"][data-paper="light"]{--paper:#F4EFF8;--paper2:#E8DFF0;--ink:#2E2039;--muted:#60506A;--rule:#B8A7C6;--accent:#593884;--accent2:#947536}
+  html[data-edition="summer"]{--paper:#322419;--paper2:#443121;--ink:#F8E9CD;--muted:#D7BD9D;--rule:#795C3B;--accent:#F1BC73;--accent2:#CD8763;--fx1:#F1BC73;--fx2:#CD8763;--fx3:#E3CCA5;--halo:rgba(241,188,115,.10);--glow:rgba(205,135,99,.09)}
+  html[data-edition="summer"][data-paper="light"]{--paper:#F8EAD2;--paper2:#EDD9B7;--ink:#39291C;--muted:#63503A;--rule:#BD9D73;--accent:#82451E;--accent2:#B16C43}
+  html[data-edition="monsoon"]{--paper:#10282D;--paper2:#19373D;--ink:#EDEDE0;--muted:#B5C8C6;--rule:#42676E;--accent:#94DDD7;--accent2:#9BAE80;--fx1:#94DDD7;--fx2:#729CA8;--fx3:#B9D2C6;--halo:transparent;--glow:rgba(148,221,215,.07)}
+  html[data-edition="monsoon"][data-paper="light"]{--paper:#E8F1EF;--paper2:#D4E5E3;--ink:#1C3435;--muted:#435D60;--rule:#91B0B0;--accent:#1B6266;--accent2:#617C48}
+  html[data-edition="autumn"]{--paper:#2D1D1B;--paper2:#3D2A25;--ink:#F6E5D2;--muted:#CDB4A5;--rule:#775045;--accent:#E9A889;--accent2:#BB785F;--fx1:#E9A889;--fx2:#BB785F;--fx3:#C88D52;--halo:rgba(233,168,137,.06);--glow:transparent}
+  html[data-edition="autumn"][data-paper="light"]{--paper:#F6E6DC;--paper2:#ECD5C7;--ink:#3C2823;--muted:#674D46;--rule:#C49D8C;--accent:#853F30;--accent2:#A1634E}
+  html[data-edition="diwali"]{--paper:#26131B;--paper2:#39202A;--ink:#F9E8D4;--muted:#D4B5B9;--rule:#6D4752;--accent:#FFD17D;--accent2:#E189AD;--fx1:#FFD17D;--fx2:#F39B48;--fx3:#E189AD;--halo:rgba(255,209,125,.11);--glow:rgba(243,155,72,.13)}
+  html[data-edition="diwali"][data-paper="light"]{--paper:#F8E7D5;--paper2:#F0D8BF;--ink:#3C2427;--muted:#6B4C4F;--rule:#C99D86;--accent:#824400;--accent2:#A43D6D}
+  html[data-edition="holi"]{--paper:#2C142D;--paper2:#402040;--ink:#F7EAF0;--muted:#D5BDD5;--rule:#775278;--accent:#FFA9D3;--accent2:#75D8C9;--fx1:#F767A8;--fx2:#75D8C9;--fx3:#F4C45D;--fx4:#8F9DFF;--halo:transparent;--glow:rgba(247,103,168,.06)}
+  html[data-edition="holi"][data-paper="light"]{--paper:#F9E9F1;--paper2:#EFD8E9;--ink:#39213B;--muted:#684F67;--rule:#C39BBC;--accent:#8B286F;--accent2:#317F73}
+  html[data-edition="eid"]{--paper:#0F2421;--paper2:#19332D;--ink:#F2EDDB;--muted:#B6C9BF;--rule:#46665C;--accent:#DDE8BE;--accent2:#C6B381;--fx1:#F2EDDB;--fx2:#DDE8BE;--fx3:#C6B381;--halo:rgba(242,237,219,.07);--glow:transparent}
+  html[data-edition="eid"][data-paper="light"]{--paper:#EEF3E8;--paper2:#DEE9DC;--ink:#21332E;--muted:#4A6057;--rule:#9BB0A3;--accent:#275C4F;--accent2:#8D7546}
+  html[data-edition="independence"],html[data-edition="republic"]{--paper:#152238;--paper2:#21324A;--ink:#F6EDE0;--muted:#B8C6D7;--rule:#586A86;--accent:#FFB677;--accent2:#80BD91;--fx1:#FF9933;--fx2:#F6EDE0;--fx3:#138808;--fx4:#FFB677;--halo:transparent;--glow:transparent}
+  html[data-edition="independence"][data-paper="light"],html[data-edition="republic"][data-paper="light"]{--paper:#F4F1E9;--paper2:#E6E8E9;--ink:#213149;--muted:#4C5B70;--rule:#A0ACBD;--accent:#8D4217;--accent2:#437850}
+  html[data-edition="pongal"]{--paper:#272917;--paper2:#363A22;--ink:#F6EDCF;--muted:#C9C8A4;--rule:#646746;--accent:#E5CA84;--accent2:#A8BC70;--fx1:#E5CA84;--fx2:#A8BC70;--fx3:#F6EDCF;--fx4:#E07A5F;--halo:rgba(229,202,132,.07);--glow:transparent}
+  html[data-edition="pongal"][data-paper="light"]{--paper:#F4EED7;--paper2:#E7E2BC;--ink:#30301F;--muted:#585940;--rule:#ABA378;--accent:#6F5220;--accent2:#62753B}
+  html[data-edition="navratri"],html[data-edition="ganesh"],html[data-edition="rakhi"],html[data-edition="onam"]{--paper:#321327;--paper2:#452139;--ink:#F8E7DF;--muted:#D7B6C7;--rule:#784665;--accent:#FFAFC6;--accent2:#60CAB4;--fx1:#FFAFC6;--fx2:#60CAB4;--fx3:#F2BA65;--halo:rgba(242,186,101,.07);--glow:rgba(255,175,198,.05)}
+  html[data-edition="navratri"][data-paper="light"],html[data-edition="ganesh"][data-paper="light"],html[data-edition="rakhi"][data-paper="light"],html[data-edition="onam"][data-paper="light"]{--paper:#F7E6EB;--paper2:#EFD4DF;--ink:#3D2335;--muted:#694C61;--rule:#C89CAC;--accent:#8C2857;--accent2:#2F796A}
+  html[data-edition="gandhi"]{--paper:#262522;--paper2:#33312C;--ink:#F0E9DA;--muted:#C4BEB1;--rule:#615C52;--accent:#D7C7AB;--accent2:#9C9382;--fx1:#D7C7AB;--fx2:#9C9382;--halo:transparent;--glow:transparent}
+  html[data-edition="gandhi"][data-paper="light"]{--paper:#F2EDE2;--paper2:#E5DFD2;--ink:#34312B;--muted:#5D574D;--rule:#ADA495;--accent:#66523C;--accent2:#857967}
+  html[data-paper="light"][data-edition]{--fx1:var(--accent2);--fx2:var(--rule);--fx3:var(--muted);--fx4:var(--accent);--halo:transparent;--glow:transparent}
+  html[data-paper="light"][data-edition="holi"]{--fx1:#E0457B;--fx2:#2FA595;--fx3:#E8A92A;--fx4:#5C6CE0}
+  html[data-paper="light"][data-edition="independence"],html[data-paper="light"][data-edition="republic"],html[data-paper="light"][data-edition="pongal"]{--fx1:#FF9933;--fx2:#138808;--fx3:#1E4A8C;--fx4:#D81B60}
+  .nameplate{background:radial-gradient(ellipse 45% 75% at 50% 45%,var(--halo,transparent),transparent 72%)}
+  body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:38vh;pointer-events:none;z-index:1;background:linear-gradient(to top,var(--glow,transparent),transparent)}
+  html[data-edition="winter"] .rule-frost,html[data-edition="winter"] .dateline{box-shadow:0 -1px 6px rgba(183,217,245,.18)}
+  html,body{transition:background-color .4s,color .4s}
+</style>
+<script>
+  // Prototype switches: ?font=1|2|3 and ?edition=<name>. The edition is otherwise picked from today's date in Pilani (IST).
+  (function(){
+    const q=new URLSearchParams(location.search), h=document.documentElement;
+    h.dataset.font=q.get('font')||'0'; // original modern pairing (chosen)
+    let saved=null; try{saved=localStorage.getItem('paper')}catch(e){}
+    if((q.get('paper')||saved)==='light') h.dataset.paper='light';
+    const ist=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const md=ist.slice(5);
+    // Festivals with dates that move each year: refreshed every autumn for the next year.
+    const ANNUAL=[
+      ['diwali','2026-11-06','2026-11-10'],
+      ['pongal','2027-01-14','2027-01-15'],
+      ['eid','2027-03-09','2027-03-11'],
+      ['holi','2027-03-21','2027-03-22'],
+      ['eid','2027-05-16','2027-05-18'],
+      ['rakhi','2027-08-17','2027-08-17'],
+      ['ganesh','2027-09-04','2027-09-04'],
+      ['onam','2027-09-12','2027-09-12'],
+      ['navratri','2027-09-30','2027-10-09'],
+      ['diwali','2027-10-27','2027-10-31'],
+    ];
+    // Fixed-date editions (month-day, inclusive).
+    const FIXED=[['christmas','12-20','12-26'],['newyear','12-31','12-31'],['newyear','01-01','01-02'],['republic','01-26','01-26'],['independence','08-15','08-15'],['gandhi','10-02','10-02']];
+    let ed=null;
+    for(const [n,a,b] of ANNUAL) if(ist>=a&&ist<=b) ed=n;
+    if(!ed) for(const [n,a,b] of FIXED) if(md>=a&&md<=b) ed=n;
+    const m=+ist.slice(5,7);
+    const season=m===12||m<=2?'winter':m<=5?'summer':m<=9?'monsoon':'autumn';
+    const allowed=['winter','summer','monsoon','autumn','christmas','newyear','republic','independence','gandhi','diwali','holi','eid','pongal','rakhi','ganesh','onam','navratri'];
+    const o=q.get('edition');
+    h.dataset.season=season;
+    h.dataset.edition=(o&&allowed.includes(o))?o:(ed||season);
+    if(o&&['winter','summer','monsoon','autumn'].includes(o)) h.dataset.season=o;
+    window.__ist=ist;
+  })();
+</script>
+</head>
+<body>
+<div class="garland" aria-hidden="true"></div>
+<button class="fxbtn" type="button" hidden>Pause</button>
+<details class="tuner" open hidden aria-label="Adjusting controls (only on your own computer)">
+  <summary><b>Try it</b></summary>
+  <label>Fonts <select id="pickFont">
+    <option value="0">0 · Original modern (default)</option>
+    <option value="3">3 · Old press</option>
+    <option value="1">1 · Heavy blackletter</option>
+    <option value="2">2 · Elegant Garamond</option>
+  </select></label>
+  <label>Portrait <select id="pickPhoto"><option value="a">Your photo: smile (default)</option><option value="b">Your photo: escaped-prisoner face</option><option value="placeholder">Placeholder silhouette</option></select></label>
+  <label>Paper <select id="pickPaper"><option value="dark">Dark (default)</option><option value="light">Light</option></select></label>
+  <label>Edition <select id="pickEd">
+    <option value="">Today (automatic)</option>
+    <option value="winter">Winter</option><option value="christmas">Christmas</option><option value="newyear">New Year</option>
+    <option value="republic">Republic Day</option><option value="holi">Holi</option><option value="eid">Eid</option>
+    <option value="summer">Hot weather</option><option value="monsoon">Monsoon</option><option value="independence">Independence Day</option>
+    <option value="rakhi">Raksha Bandhan</option><option value="ganesh">Ganesh Chaturthi</option><option value="onam">Onam</option>
+    <option value="navratri">Navratri</option><option value="gandhi">Gandhi Jayanti</option><option value="autumn">Autumn</option>
+    <option value="diwali">Diwali</option><option value="pongal">Pongal</option>
+  </select></label>
+  <fieldset class="wx"><legend>Weather</legend>
+    <label>Where <select id="wxMode">
+      <option value="reading">Clear where I'm reading</option>
+      <option value="margins">Only in the side margins</option>
+      <option value="top">Only at the top, fades as I scroll</option>
+      <option value="everywhere">Everywhere</option>
+    </select></label>
+    <label><span>Amount <output id="oAmt">210%</output></span><input type="range" id="wxAmt" min="0" max="300" step="10" value="210"></label>
+    <label><span>Speed <output id="oSpd">50%</output></span><input type="range" id="wxSpd" min="30" max="200" step="10" value="50"></label>
+    <label><span>Size <output id="oSz">130%</output></span><input type="range" id="wxSz" min="50" max="200" step="10" value="130"></label>
+  </fieldset>
+</details>
+<script>function saveEdition(v){try{localStorage.setItem('edition-choice',v)}catch(e){}}</script>
+<a class="plain" href="option-6-plain.html" onclick="saveEdition('plain')">Plain view</a>
+<div class="sheet">
+
+    <header class="nameplate">
+    <div class="ear"><b id="edname">Winter Edition</b>Thesis at BITS&nbsp;Pilani · M.Tech CSE ’27</div>
+    <div>
+      <h1 aria-label="Parul Kumar"><span class="initial">P<svg class="cap" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44 C 14 20, 34 6, 52 10 C 46 18, 44 28, 46 40 Z" fill="#B3202E"/><path d="M52 10 C 56 12, 58 18, 56 24" fill="none" stroke="#B3202E" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="27" r="6" fill="#F6F1E6" stroke="#1E1A15" stroke-width="1.2"/><rect x="2" y="40" width="48" height="11" rx="5.5" fill="#F6F1E6" stroke="#1E1A15" stroke-width="1.2"/></svg></span>arul Kumar<span class="initial"><svg class="diya" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C 25 12, 24 18, 20 20 C 16 18, 15 12, 20 4 Z" fill="#E8A33A"/><path d="M4 24 H36 C 34 33, 28 37, 20 37 C 12 37, 6 33, 4 24 Z" fill="currentColor"/><path d="M8 27 H32" stroke="var(--paper)" stroke-width="1.2" stroke-dasharray="2 2"/></svg><svg class="flecks" viewBox="0 0 60 30" aria-hidden="true"><circle cx="10" cy="12" r="5" fill="#E0457B" opacity=".8"/><circle cx="26" cy="6" r="3.5" fill="#F2B233" opacity=".8"/><circle cx="40" cy="16" r="4.5" fill="#3E8EDE" opacity=".75"/><circle cx="52" cy="8" r="2.5" fill="#43A047" opacity=".8"/></svg></span></h1>
+      <p class="motto">Small models, reliable agents, and evaluation in the languages people actually speak</p>
+    </div>
+    <div class="ear"><b>Situations wanted</b>Open to roles anywhere, on-site or remote</div>
+  </header>
+  <div class="dateline sc"><span>Pilani, India</span><span><time id="today" datetime="2026-12-14">Monday, 14 December 2026</time></span><span>Fine-tuning · Evaluation · Agents</span></div>
+  <nav class="index" aria-label="In this edition">
+    <a href="#front"><span>I</span>Front page</a>
+    <a href="#engineering"><span>II</span>Engineering</a>
+    <a href="#research"><span>III</span>Research desk</a>
+    <a href="#editor"><span>IV</span>From the desk</a>
+    <a href="#back"><span>V</span>Credentials &amp; after hours</a>
+  </nav>
+
+  <main>
+    <section id="front" class="front" aria-label="Front page">
+      <article class="lead">
+        <p class="sc kicker">Profile</p>
+        <h3>Building AI for the Languages India Actually Speaks</h3>
+        <p class="deck">Parul Kumar distils large models into small ones, builds agents that recover from tool failures, and studies how LLMs behave in Hindi and Hinglish.</p>
+        <div class="glance">
+          <a href="#engineering"><b class="num">0.949</b><span>4B student vs 0.953 for its 31B teacher</span></a>
+          <a href="#engineering"><b class="num">13<small>/20</small></b><span>agent tasks under write timeouts vs 1/20 for ReAct</span></a>
+          <p class="links sc"><a href="mailto:#">Email</a><a href="#">CV (PDF)</a><a href="https://github.com/parulkumar7">GitHub</a><a href="https://linkedin.com/in/parulkumar7">LinkedIn</a></p>
+        </div>
+        <p class="sc byline">By Parul Kumar · Pilani · M.Tech CSE ’27, thesis at BITS Pilani</p>
+        <div class="cols2">
+          <p class="dropcap">I am drawn to what language models do once they leave the lab: how small they can get and still do the job, how they act when a tool fails mid-task, and what changes when a prompt switches from English to Hinglish. I like problems where the answer is a measurement, not an opinion.</p>
+          <p>This month that meant a 4B model that lands within half a point of its 31B teacher on Hindi farm advisories, and an agent that finishes 13 of 20 tasks under injected write timeouts where a ReAct baseline finished one.</p>
+          <p>My M.Tech thesis at BITS Pilani measures LLM safety in Hindi and Hinglish across 235,368 responses, and a first-author paper from it is under review.</p>
+          <p>Away from the keyboard: cricket, sci-fi, and a long-standing Potterhead streak.</p>
+        </div>
+      </article>
+
+      <div class="portrait-col">
+        <figure class="portrait" id="portrait">
+          <div class="frame">
+            <div class="photo">
+              <img class="clip" alt="Parul Kumar, smiling" width="480" height="600" src="media/portrait-a-still.jpg">
+              <!-- Real clip goes here later: <video autoplay muted loop playsinline poster="portrait.jpg"><source src="portrait.webm" type="video/webm"><source src="portrait.mp4" type="video/mp4"></video> -->
+              <svg viewBox="0 0 400 500" role="img" aria-label="Placeholder moving portrait: a sepia silhouette that breathes and glances to the side">
+                <defs>
+                  <radialGradient id="bg" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#D9C3A0"/><stop offset=".6" stop-color="#A78B63"/><stop offset="1" stop-color="#6E5536"/></radialGradient>
+                  <linearGradient id="fig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3923"/><stop offset="1" stop-color="#2B2014"/></linearGradient>
+                </defs>
+                <rect width="400" height="500" fill="url(#bg)"/>
+                <g class="sitter">
+                  <path d="M40 500 C 52 410, 110 372, 200 366 C 290 372, 348 410, 360 500 Z" fill="url(#fig)"/>
+                  <path d="M168 330 L 232 330 L 238 378 L 162 378 Z" fill="#3A2C1A"/>
+                  <g class="head">
+                    <ellipse cx="200" cy="245" rx="74" ry="92" fill="url(#fig)"/>
+                    <path d="M126 236 C 124 170, 160 140, 202 140 C 248 140, 280 172, 276 236 C 262 196, 236 182, 200 184 C 166 186, 140 200, 126 236 Z" fill="#20180E"/>
+                    <ellipse cx="236" cy="226" rx="20" ry="30" fill="#5E4A2E" opacity=".35"/>
+                  </g>
+                </g>
+                <rect class="flicker" width="400" height="500" fill="#FFF3D6"/>
+              </svg>
+              <div class="grain"></div>
+            </div>
+            <button class="ptoggle" type="button" aria-pressed="false">Pause</button>
+          </div>
+          <figcaption><b>Parul Kumar</b>, AI engineer, Pilani.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stories" aria-label="News">
+      <article class="story">
+        <time class="sc" datetime="2026-12">December 2026</time>
+        <h4>How Much Model Does a Hindi Farm Advisory Need?</h4>
+        <p><b>Distilled a 31B teacher into a 4B student for Hindi farmer advisories.</b> The student is 8x smaller than its teacher, returns 100% valid JSON, and runs 1.8x faster than the untuned 4B.</p>
+      </article>
+      <article class="story">
+        <time class="sc" datetime="2026-12">December 2026</time>
+        <h4>When a Tool Call Times Out, Can the Agent Still Finish the Job?</h4>
+        <p><b>Fault-injection results for the tool-calling agent:</b> 13/20 tasks vs 1/20 for a ReAct baseline, with zero duplicate calendar events.</p>
+      </article>
+      <article class="story">
+        <time class="sc" datetime="2026-12">December 2026</time>
+        <h4>Deleting Safely Means Building Undo First</h4>
+        <p><b>Shipped MailVault,</b> a Gmail attachment cleaner with verified backups and undo.</p>
+        <time class="sc" datetime="2026" style="margin-top:14px">2026</time>
+        <h4>Switch the Language, Shift the Answer</h4>
+        <p><b>Submitted a first-author paper</b> on code-mixing and child safety in LLMs (under review).</p>
+      </article>
+    </section>
+
+    <div class="flag" id="engineering"><span class="orn" aria-hidden="true"></span><h2>Engineering</h2><span class="orn" aria-hidden="true"></span></div>
+    <section class="eng" aria-label="Engineering">
+      <article>
+        <p class="sc kicker">Distillation</p>
+        <h4>LLM distillation for Hindi farmer advisories</h4>
+        <p class="meta">Oct–Dec 2026 · Python, PyTorch, Hugging Face, LoRA, vLLM</p>
+        <p>Distilled Gemma-4-31B into a LoRA-tuned Qwen3.5-4B (8x smaller) that extracts structured fields from Hindi advisories. Compared 7 teacher LLMs and built <span class="num">13,291</span> training examples from <span class="num">240K</span> raw records.</p>
+        <p>Implemented GRPO and compared it with training on 3x more data; the larger SFT set won and became the final model. Agreement with the teacher rose from <span class="num">0.854</span> to <span class="num">0.956</span>; latency fell from <span class="num">2.82&nbsp;s</span> to <span class="num">1.54&nbsp;s</span> per item.</p>
+        <div class="stat"><b class="num">0.949</b><span><strong>Field-level score, 4B student</strong>31B teacher: 0.953</span></div>
+      </article>
+      <article>
+        <p class="sc kicker">Agents</p>
+        <h4>Fault-tolerant tool-calling agent</h4>
+        <p class="meta">Nov–Dec 2026 · Python, LangGraph, MCP, Pydantic, FastAPI</p>
+        <p>A LangGraph agent (Qwen3-4B) with a custom Model Context Protocol server exposing 8 tools: SQL, calendar, files and search. Designed a <span class="num">133</span>-task benchmark graded on final database state, plus red-team and prompt-injection tests; <span class="num">243</span> automated tests run in CI.</p>
+        <p>Under injected write timeouts, task success rose from <span class="num">1/20</span> to <span class="num">13/20</span> (<span class="num">p&nbsp;=&nbsp;0.0005</span>), with zero duplicate calendar events.</p>
+        <div class="stat"><b class="num">13<small>/20</small></b><span><strong>Tasks completed under write timeouts</strong>ReAct baseline: 1/20</span></div>
+      </article>
+      <article>
+        <p class="sc kicker">Full-stack</p>
+        <h4>MailVault</h4>
+        <p class="meta">Dec 2026 · Python, FastAPI, React, TypeScript, Gmail API</p>
+        <p>A full-stack app that removes Gmail attachments while saving verified backups, with undo. Passed 9 live end-to-end scenarios; Google OAuth app published.</p>
+        <div class="stat"><b class="num">9</b><span><strong>Live end-to-end scenarios passed</strong></span></div>
+      </article>
+    </section>
+
+    <div class="flag" id="research"><span class="orn" aria-hidden="true"></span><h2>Research Desk</h2><span class="orn" aria-hidden="true"></span></div>
+    <section class="desk" aria-label="Research desk">
+      <div>
+        <p class="sc kicker">M.Tech thesis · BITS Pilani · 2026–present</p>
+        <h4>LLM safety evaluation pipeline for Hindi and Hinglish</h4>
+        <p>Generates and scores model responses across child-safety scenarios, pressure tactics and age/gender personas. The pilot scored <span class="num">5,940</span> responses from Qwen3.5-4B (judged by Gemma 4); the full run scaled to <span class="num">235,368</span> responses from Llama-3.3-70B, Qwen3.8-27B and Sarvam-M on H200 GPUs, after testing 3 judge models and choosing the most reliable (<span class="num">99%</span> recall). Packaged as a reusable CLI and web UI toolkit for OpenAI-compatible models.</p>
+        <p class="sc" style="color:var(--muted)">Supervised by Prof. K. Haribabu and Prof. Yash Sinha, BITS Pilani</p>
+      </div>
+      <div>
+        <p class="sc kicker">From the thesis · First author</p>
+        <h4>Switch the Language, Shift the Answer: Gaslighting, Code-Mixing and Child Safety in LLMs</h4>
+        <p class="cite"><b>P. Kumar</b>, P.&nbsp;S. Shekhawat, K. Haribabu, Y. Sinha. Under review.</p>
+      </div>
+      <blockquote>
+        <p>“Hinglish prompts drew unsafe or borderline replies three times as often as English.”</p>
+        <span class="sc" style="color:var(--muted)"><span class="num">25.9%</span> vs <span class="num">8.0%</span> · and <span class="num">51.5%</span> vs <span class="num">7.3%</span> under gaslighting</span>
+      </blockquote>
+    </section>
+
+    <div class="flag" id="editor"><span class="orn" aria-hidden="true"></span><h2>From the Desk</h2><span class="orn" aria-hidden="true"></span></div>
+    <section class="editor" aria-label="From the desk">
+      <div>
+        <h4>Questions I keep coming back to</h4>
+        <ol class="qs">
+          <li>How small can a model get before the task notices?</li>
+          <li>Why does a model’s safety change when a prompt switches language mid-sentence?</li>
+          <li>What should an agent do when it can’t tell whether its last action went through?</li>
+        </ol>
+      </div>
+      <div>
+        <h4>How I work</h4>
+        <ul class="rules">
+          <li><b>Beat a baseline first.</b> I measure against the teacher, the untuned model or a ReAct agent before calling something a win.</li>
+          <li><b>Grade the outcome.</b> My agent benchmark checks the final database state, not the transcript.</li>
+          <li><b>Test the judge too.</b> Before scoring 235K responses, I compared three judge models and kept the best.</li>
+          <li><b>Ship the tests with the code.</b> 243 automated tests run in CI on the agent project.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Currently</h4>
+        <dl class="now">
+          <dt class="sc">Building</dt><dd>My own LLM serving engine, designed around a custom generation loop, continuous batching and KV-cache management, to be benchmarked against Hugging Face and vLLM.</dd>
+          <dt class="sc">Writing</dt><dd>My M.Tech thesis at BITS Pilani.</dd>
+          <dt class="sc">Side project</dt><dd><b>metafix</b>, a free, offline tool that fixes photo and video dates and restores Google Takeout exports. I keep coming back to it because I love my photos, and I want to know when each one was taken.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <div class="flag" id="back"><span class="orn" aria-hidden="true"></span><h2>Credentials &amp; After Hours</h2><span class="orn" aria-hidden="true"></span></div>
+    <section class="lower" aria-label="Credentials, after hours and situations wanted">
+      <div class="box">
+        <h4>Credentials</h4>
+        <ul>
+          <li>M.Tech CSE, B K Birla Institute of Engineering &amp; Technology, Pilani, with thesis research at BITS Pilani · <span class="num">2025–2027</span> (expected)</li>
+          <li>B.E. Computer Engineering (Data Science minor), Thapar Institute of Engineering &amp; Technology · CGPA <span class="num">7.79</span> · <span class="num">2021–2025</span></li>
+        </ul>
+        <dl class="skills">
+          <dt class="sc">LLMs</dt><dd>LoRA/SFT, GRPO, distillation, RAG</dd>
+          <dt class="sc">Agents &amp; eval</dt><dd>LangGraph, MCP, LLM-as-judge, red-teaming, benchmark design, statistical testing</dd>
+          <dt class="sc">Serving</dt><dd>vLLM, Slurm, Apptainer, FastAPI, GitHub Actions</dd>
+          <dt class="sc">Languages</dt><dd>Python, SQL, TypeScript, C++, PyTorch</dd>
+        </dl>
+      </div>
+      <div class="box">
+        <h4>After Hours</h4>
+        <div class="personal">
+          <div><span class="sc">On screen</span><p>Sci-fi, and films that leave me working out what just happened. I am always up for a time-travel paradox, a question about space, or a debate about how a fantasy world’s rules hold together.</p></div>
+          <div><span class="sc">On the shelf</span><p>A Potterhead through and through. Of all the fantasy worlds I like talking about, Hogwarts comes first.</p></div>
+          <div><span class="sc">On the pitch</span><p>I play cricket and have followed the game for years. Most other sport ends up on my screen too.</p></div>
+          <div><span class="sc">On stage</span><p>At school I acted in one stage play after another.</p></div>
+        </div>
+      </div>
+      <div class="box classified">
+        <h4>Situations Wanted</h4>
+        <img class="poster" src="media/poster-a-still.jpg" alt="A wanted poster of Parul: Wanted a job. Hire me." width="369" height="463">
+        <ul class="sit">
+          <li>Applied AI / LLM engineer</li>
+          <li>Research engineer</li>
+          <li>AI evals engineer</li>
+          <li>Forward-deployed AI engineer</li>
+          <li>ML engineer</li>
+          <li>Performance engineer (inference)</li>
+        </ul>
+        <p class="apply">Anywhere, on-site or remote. Apply within: <a href="mailto:#">email</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="letters">
+      <p>I expect to finish my M.Tech, with my thesis at BITS Pilani, in 2027. If you work on efficient models, multilingual evaluation or reliable agents, I would like to hear what you are building.<span class="sig">Parul</span></p>
+      <div class="links sc"><a href="mailto:#">Email</a><a href="#">CV (PDF)</a><a href="https://github.com/parulkumar7">GitHub</a><a href="https://linkedin.com/in/parulkumar7">LinkedIn</a></div>
+    </div>
+    <div class="colophon sc"><span>Parul Kumar · December 2026 edition · <a href="welcome.html?pick">Back to the news-stand</a></span><span>Written by me; drafted with help from AI tools and checked line by line.</span></div>
+  </footer>
+</div>
+<script>
+  // Moving portrait: plays only while on screen, pause button, still for reduced-motion users.
+  const fig=document.getElementById('portrait'), btn=fig.querySelector('.ptoggle'), vid=fig.querySelector('video');
+  // Moving photos: animated WebP while playing, a still frame when paused (WebP can't be paused, so we swap it).
+  const photo=fig.querySelector('.photo'), clip=fig.querySelector('.clip'), poster=document.querySelector('.poster');
+  photo.dataset.src='a';
+  function setClips(run){const k=photo.dataset.src;
+    if(clip&&k!=='placeholder'){const want='media/portrait-'+k+(run?'.webp':'-still.jpg'); if(!clip.src.endsWith(want)) clip.src=want; clip.alt=k==='b'?'Parul Kumar, pulling a mock-menacing face':'Parul Kumar, smiling';}
+    if(poster){const want='media/poster-a'+(run?'.webp':'-still.jpg'); if(!poster.src.endsWith(want)) poster.src=want;}}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused=reduce, onScreen=true;
+  function apply(){const run=!userPaused&&onScreen;fig.classList.toggle('paused',!run);fig.classList.toggle('run',run);setClips(run);if(vid){run?vid.play().catch(()=>{}):vid.pause()}btn.textContent=userPaused?'Play':'Pause';btn.setAttribute('aria-pressed',String(userPaused))}
+  btn.addEventListener('click',()=>{userPaused=!userPaused;apply()});
+  new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;apply()},{threshold:.2}).observe(fig);
+  apply();
+  // Weather test controls (prototype)
+  const bindR=(id,out,key)=>{const el=document.getElementById(id),o=document.getElementById(out);el.oninput=()=>{o.textContent=el.value+'%';if(window.setFXOption)setFXOption(key,el.value/100)}};
+  bindR('wxAmt','oAmt','amount'); bindR('wxSpd','oSpd','speed'); bindR('wxSz','oSz','size');
+  document.getElementById('wxMode').onchange=e=>{if(window.setFXOption)setFXOption('mode',e.target.value)};
+  // Live dateline in Pilani time, plus the edition name.
+  const NAMES={winter:'Winter Edition',summer:'Hot Weather Edition',monsoon:'Monsoon Edition',autumn:'Autumn Edition',christmas:'Christmas Edition',newyear:'New Year Edition',republic:'Republic Day Edition',independence:'Independence Day Edition',gandhi:'Gandhi Jayanti Edition',diwali:'Diwali Edition',holi:'Holi Edition',eid:'Eid Edition',pongal:'Harvest Edition',rakhi:'Raksha Bandhan Edition',ganesh:'Ganesh Chaturthi Edition',onam:'Onam Edition',navratri:'Navratri Edition'};
+  const edn=NAMES[document.documentElement.dataset.edition]||'';
+  const t=document.getElementById('today');
+  t.textContent=new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long',year:'numeric'})+(edn?' · '+edn:'');
+  t.setAttribute('datetime',window.__ist);
+  document.getElementById('edname').textContent=edn;
+
+  // Adjusting controls: shown only on your own computer (opened as a file or on localhost), or with ?tune=1. Visitors never see them.
+  const LOCAL=location.protocol==='file:'||location.protocol==='data:'||/^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost)$/.test(location.hostname)||new URLSearchParams(location.search).has('tune');
+  if(LOCAL) document.querySelector('.tuner').hidden=false;
+  // Prototype switcher: changes font pairing and edition live.
+  const pf=document.getElementById('pickFont'), pe=document.getElementById('pickEd'), H=document.documentElement;
+  pf.value=H.dataset.font; const autoEd=H.dataset.edition, autoSeason=H.dataset.season;
+  pf.onchange=()=>{H.dataset.font=pf.value};
+  document.getElementById('pickPhoto').onchange=e=>{photo.dataset.src=e.target.value;apply()};
+  const pp=document.getElementById('pickPaper'); pp.value=H.dataset.paper==='light'?'light':'dark';
+  pp.onchange=()=>{if(pp.value==='light')H.dataset.paper='light';else delete H.dataset.paper;try{localStorage.setItem('paper',pp.value)}catch(e){}if(window.setFX)setFX(H.dataset.edition)};
+  pe.onchange=()=>{const e=pe.value||autoEd; H.dataset.edition=e; H.dataset.season=['winter','summer','monsoon','autumn'].includes(e)?e:autoSeason;
+    const n=NAMES[e]||''; document.getElementById('edname').textContent=n;
+    t.textContent=t.textContent.split(' · ')[0]+(n?' · '+n:'');
+    if(window.setFX) setFX(e);};
+</script>
+<script>
+// Weather layer for the broadsheet: snow, rain, leaves, motes, sparks, confetti, colour puffs, kites, stars.
+// Colours come from the theme (--fx1..--fx4) so every edition paints its own weather.
+// Pauses with the button, when the tab is hidden, and draws one still frame for reduced-motion visitors.
+(function () {
+  const H = document.documentElement;
+  const cv = document.createElement('canvas');
+  cv.className = 'fx'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  const btn = document.querySelector('.fxbtn');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const MODES = {
+    winter: ['snow', 80], christmas: ['snow', 115], newyear: ['confetti', 70],
+    summer: ['mote', 55], monsoon: ['rain', 140], autumn: ['leaf', 26],
+    diwali: ['ember', 60], holi: ['puff', 0], eid: ['star', 50],
+    independence: ['kite', 6], republic: ['kite', 5], pongal: ['kite', 7],
+    navratri: ['ember', 30], ganesh: ['ember', 25], onam: ['leaf', 18], rakhi: ['star', 30]
+  };
+  const LABEL = { snow: 'snow', rain: 'rain', mote: 'sunlight', leaf: 'leaves', ember: 'sparks', confetti: 'confetti', puff: 'colours', kite: 'kites', star: 'stars' };
+
+  // Tunable from the page: amount / speed / size multipliers and where the weather may fall.
+  const OPT = window.fxSettings = { amount: 2.1, speed: .5, size: 1.3, mode: 'reading' }; // chosen by Parul, 14 Dec 2026
+  let zone = null; // the clear area (viewport coords), eased toward its target as you scroll
+  let W = 0, Hh = 0, P = [], puffs = [], kind = null, raf = 0, paused = false, last = 0;
+  let flash = 0, nextFlash = 0, nextPuff = 0, col = [];
+  const R = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[(Math.random() * a.length) | 0];
+
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; Hh = innerHeight;
+    cv.width = W * d; cv.height = Hh * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function colours() {
+    const cs = getComputedStyle(H);
+    col = ['--fx1', '--fx2', '--fx3', '--fx4'].map(v => cs.getPropertyValue(v).trim()).filter(Boolean);
+    if (!col.length) col = ['#ffffff'];
+  }
+  function rgba(hex, a) {
+    const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.replace(/./g, c => c + c) : h, 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  }
+
+  function make(init) {
+    const p = { x: R(0, W), y: init ? R(0, Hh) : R(-60, -8), ph: R(0, 6.28), c: pick(col) };
+    switch (kind) {
+      case 'snow': p.r = R(1, 4.2); p.vy = .25 + p.r * .28; p.sw = R(.3, 1.1); p.a = .45 + p.r / 9; break;
+      case 'rain': p.len = R(12, 26); p.vy = R(11, 17); p.vx = p.vy * .17; p.a = R(.18, .42); break;
+      case 'mote': p.y = init ? R(0, Hh) : Hh + 10; p.r = R(.8, 2.4); p.vy = -R(.08, .32); p.vx = R(-.12, .12); break;
+      case 'leaf': p.s = R(7, 13); p.vy = R(.45, 1.05); p.rot = R(0, 6.28); p.vr = R(-.03, .03); p.sw = R(.5, 1.4); break;
+      case 'ember': p.y = init ? R(Hh * .3, Hh) : Hh + R(0, 30); p.r = R(.8, 2.3); p.vy = -R(.35, 1.0); p.life = init ? R(0, 400) : 0; p.max = R(380, 700); break;
+      case 'confetti': p.w = R(4, 8); p.h = R(2, 4); p.vy = R(.7, 1.6); p.rot = R(0, 6.28); p.vr = R(-.09, .09); p.sw = R(.4, 1.2); break;
+      case 'kite': { const m = (W - 1180) / 2; p.x = m > 70 ? (Math.random() < .5 ? R(10, m - 30) : R(W - m + 30, W - 10)) : R(0, W); p.y = m > 70 ? R(60, Hh - 80) : R(10, 70); p.mg = m; } p.s = R(15, 24); p.vx = R(.12, .35) * (Math.random() < .5 ? -1 : 1); p.c2 = pick(col); break;
+      case 'star': p.y = R(0, Math.min(340, Hh * .45)); p.r = R(1, 2.6); p.sp = R(.012, .04); break;
+    }
+    const z = OPT.size;
+    if (p.r) p.r *= z; if (p.s) p.s *= z; if (p.len) p.len *= z; if (p.w) { p.w *= z; p.h *= z; }
+    return p;
+  }
+
+  // Where the weather should NOT fall right now.
+  function target() {
+    const sheet = document.querySelector('.sheet'); if (!sheet) return null;
+    const sr = sheet.getBoundingClientRect();
+    if (OPT.mode === 'margins') return { l: sr.left, t: -1e5, r: sr.right, b: 1e5 };
+    if (OPT.mode !== 'reading') return null;
+    const secs = [...document.querySelectorAll('main > section, footer')];
+    const cy = Hh * .45; let best = null, bd = 1e9;
+    for (const s of secs) {
+      const r = s.getBoundingClientRect();
+      const d = r.top <= cy && r.bottom >= cy ? 0 : Math.min(Math.abs(r.top - cy), Math.abs(r.bottom - cy));
+      if (d < bd) { bd = d; best = r; }
+    }
+    if (!best) return null;
+    return { l: sr.left, t: best.top - 70, r: sr.right, b: best.bottom + 12 };
+  }
+  function updateZone(dt) {
+    const T = target();
+    if (!T) { zone = null; return; }
+    if (!zone || !dt) { zone = { ...T }; return; }
+    const k = Math.min(1, .14 * dt);
+    for (const key of ['l', 't', 'r', 'b']) zone[key] += (T[key] - zone[key]) * k;
+  }
+  let topFade = 1;
+  // 0..1 visibility of a particle at (x, y): fades out over 50px as it enters the clear area.
+  function vis(x, y) {
+    let m = topFade;
+    if (zone) {
+      const d = Math.max(zone.l - x, x - zone.r, zone.t - y, y - zone.b);
+      if (d < 50) m *= Math.max(0, d) / 50;
+    }
+    return m;
+  }
+
+  function drawSnow(p, dt) {
+    p.ph += .012 * dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sw * .5 * dt;
+    if (p.y > Hh + 6) Object.assign(p, make(false));
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+    ctx.fillStyle = rgba(p.c, p.a); ctx.fill();
+  }
+  function drawRain(p, dt) {
+    p.y += p.vy * dt; p.x += p.vx * dt;
+    if (p.y > Hh + 20) Object.assign(p, make(false), { x: R(-60, W) });
+    ctx.strokeStyle = rgba(p.c, p.a); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx / p.vy * p.len, p.y - p.len); ctx.stroke();
+  }
+  function drawMote(p, dt) {
+    p.ph += .02 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * .15) * dt;
+    if (p.y < -10) Object.assign(p, make(false));
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+    ctx.fillStyle = rgba(p.c, .25 + .3 * (.5 + .5 * Math.sin(p.ph * 1.7))); ctx.fill();
+  }
+  function drawLeaf(p, dt) {
+    p.ph += .02 * dt; p.rot += p.vr * dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sw * dt;
+    if (p.y > Hh + 20) Object.assign(p, make(false));
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.ph)));
+    ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.quadraticCurveTo(p.s * .75, 0, 0, p.s); ctx.quadraticCurveTo(-p.s * .75, 0, 0, -p.s);
+    ctx.fillStyle = rgba(p.c, .8); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.lineTo(0, p.s * 1.25); ctx.stroke();
+    ctx.restore();
+  }
+  function drawEmber(p, dt) {
+    p.ph += .05 * dt; p.life += dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * .35 * dt;
+    if (p.life > p.max || p.y < -10) Object.assign(p, make(false));
+    const a = Math.max(0, 1 - p.life / p.max) * (.6 + .4 * Math.sin(p.ph * 2));
+    ctx.shadowBlur = 10; ctx.shadowColor = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = rgba(p.c, a); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+  function drawConfetti(p, dt) {
+    p.ph += .03 * dt; p.rot += p.vr * dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sw * dt;
+    if (p.y > Hh + 10) Object.assign(p, make(false));
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.ph * 2));
+    ctx.fillStyle = rgba(p.c, .85); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+  }
+  function drawKite(p, dt) {
+    p.ph += .02 * dt; p.x += p.vx * dt;
+    if (p.mg > 70) { if (p.x > p.mg - 20 && p.x < W - p.mg + 20) p.vx = -p.vx; if (p.x < 10 || p.x > W - 10) p.vx = -p.vx; }
+    else { if (p.x < -60) p.x = W + 50; if (p.x > W + 60) p.x = -50; }
+    const s = p.s, y = p.y + Math.sin(p.ph) * 9;
+    ctx.save(); ctx.translate(p.x, y); ctx.rotate(Math.sin(p.ph * .7) * .16);
+    ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * .72, 0); ctx.lineTo(0, s * 1.1); ctx.lineTo(-s * .72, 0); ctx.closePath();
+    ctx.fillStyle = rgba(p.c, .85); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(0, s * 1.1); ctx.lineTo(-s * .72, 0); ctx.closePath();
+    ctx.fillStyle = rgba(p.c2, .55); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = .8; ctx.beginPath();
+    ctx.moveTo(-s * .72, 0); ctx.lineTo(s * .72, 0); ctx.moveTo(0, -s); ctx.lineTo(0, s * 1.1); ctx.stroke();
+    ctx.strokeStyle = rgba(p.c, .7); ctx.beginPath(); ctx.moveTo(0, s * 1.1);
+    for (let i = 1; i <= 6; i++) ctx.lineTo(Math.sin(p.ph * 3 + i) * 6, s * 1.1 + i * s * .45);
+    ctx.stroke(); ctx.restore();
+  }
+  function drawStar(p, dt) {
+    p.ph += p.sp * dt;
+    const a = .25 + .65 * (.5 + .5 * Math.sin(p.ph)), r = p.r * (1.6 + Math.sin(p.ph));
+    ctx.strokeStyle = rgba(p.c, a); ctx.lineWidth = .9; ctx.beginPath();
+    ctx.moveTo(p.x - r * 2, p.y); ctx.lineTo(p.x + r * 2, p.y); ctx.moveTo(p.x, p.y - r * 2); ctx.lineTo(p.x, p.y + r * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .7, 0, 6.283); ctx.fillStyle = rgba(p.c, a); ctx.fill();
+  }
+  function drawPuffs(ts, dt) {
+    if (ts > nextPuff) {
+      nextPuff = ts + R(1400, 2600) / Math.max(.2, OPT.amount);
+      puffs.push({ x: R(0, W), y: R(0, Hh), max: R(70, 150), life: 0, end: R(140, 200), c: pick(col) });
+    }
+    puffs = puffs.filter(f => (f.life += dt) < f.end);
+    for (const f of puffs) {
+      ctx.globalAlpha = vis(f.x, f.y);
+      const k = f.life / f.end, r = f.max * (1 - Math.pow(1 - k, 3));
+      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+      g.addColorStop(0, rgba(f.c, .34 * (1 - k))); g.addColorStop(1, rgba(f.c, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, 6.283); ctx.fill();
+    }
+  }
+  const DRAW = { snow: drawSnow, rain: drawRain, mote: drawMote, leaf: drawLeaf, ember: drawEmber, confetti: drawConfetti, kite: drawKite, star: drawStar };
+
+  function render(ts, dt) {
+    ctx.clearRect(0, 0, W, Hh);
+    updateZone(dt);
+    topFade = OPT.mode === 'top' ? Math.max(0, Math.min(1, 1 - scrollY / (Hh * .9))) : 1;
+    const fdt = dt * OPT.speed;
+    if (kind === 'mote') { // summer sun glare from the top right
+      const g = ctx.createRadialGradient(W * .92, -60, 0, W * .92, -60, Math.max(W, Hh) * .75);
+      g.addColorStop(0, rgba(col[0], .16)); g.addColorStop(1, rgba(col[0], 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh);
+    }
+    if (kind === 'puff') drawPuffs(ts, fdt);
+    else for (const p of P) { ctx.globalAlpha = vis(p.x, p.y); DRAW[kind](p, fdt); }
+    ctx.globalAlpha = 1;
+    if (kind === 'rain' && !paused) { // a soft, rare flash of lightning
+      if (!nextFlash) nextFlash = ts + R(9000, 16000);
+      if (ts > nextFlash) { flash = 1; nextFlash = ts + R(20000, 38000); }
+      if (flash > .02) { ctx.fillStyle = `rgba(220,230,255,${.13 * flash})`; ctx.fillRect(0, 0, W, Hh); flash *= Math.pow(.86, dt); }
+    }
+  }
+  function loop(ts) {
+    const dt = last ? Math.min(3, (ts - last) / 16.7) : 1; last = ts;
+    render(ts, dt);
+    raf = requestAnimationFrame(loop);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; }
+  function start() { if (!raf && kind && !paused && !document.hidden) raf = requestAnimationFrame(loop); }
+
+  window.setFX = function (ed, keep) {
+    stop(); P = []; puffs = []; flash = 0; nextFlash = 0;
+    const m = MODES[ed]; kind = m ? m[0] : null;
+    if (!kind) { cv.style.display = 'none'; if (btn) btn.hidden = true; return; }
+    colours(); size(); cv.style.display = 'block';
+    const n = Math.round(m[1] * OPT.amount * Math.max(.4, Math.min(1.2, W * Hh / (1440 * 900))));
+    for (let i = 0; i < n; i++) P.push(make(true));
+    // Reduced-motion visitors get a still frame and can choose to play it.
+    paused = keep ? paused : reduce;
+    if (btn) { btn.hidden = false; btn.textContent = (paused ? 'Play ' : 'Pause ') + LABEL[kind]; btn.setAttribute('aria-pressed', String(paused)); }
+    render(0, 0); start();
+  };
+  if (btn) btn.addEventListener('click', () => {
+    paused = !paused;
+    btn.textContent = (paused ? 'Play ' : 'Pause ') + LABEL[kind];
+    btn.setAttribute('aria-pressed', String(paused));
+    paused ? stop() : start();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  addEventListener('resize', () => { size(); if (reduce || paused) render(0, 0); });
+  window.refreshFXColours = colours;
+  window.setFXOption = function (k, v) {
+    OPT[k] = v;
+    if (k === 'amount' || k === 'size') setFX(H.dataset.edition, true);
+    else if (!raf && kind) render(0, 0);
+  };
+  // When the weather is still (paused), keep the clear area following the reader.
+  addEventListener('scroll', () => { if (!raf && kind) render(0, 0); }, { passive: true });
+  setFX(H.dataset.edition);
+})();
+</script>
+</body>
+</html>

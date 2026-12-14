@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parul Kumar · Pick your edition</title>
+<meta name="description" content="Parul Kumar, AI engineer. Choose the illustrated evening edition or the plain edition: same facts, different costume.">
+<script>
+  // Remembered choice: go straight to that edition, unless the visitor asked to pick again (?pick).
+  (function(){
+    if(new URLSearchParams(location.search).has('pick')) return;
+    let c=null; try{c=localStorage.getItem('edition-choice')}catch(e){}
+    const to={themed:'option-5-broadsheet.html',plain:'option-6-plain.html'}[c];
+    if(to) location.replace(to);
+  })();
+</script>
+<script>function saveEdition(v){try{localStorage.setItem('edition-choice',v)}catch(e){}}</script>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="fonts/geist.css" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:#EEF1F5;color:#0F172A;font:400 16px/1.5 "Geist",system-ui,sans-serif}
+  a:focus-visible{outline:3px solid #1D4ED8;outline-offset:4px}
+  .top,.stand,.foot{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+
+  .top{text-align:center;padding:clamp(28px,5vw,56px) 0 clamp(20px,3vw,32px)}
+  .top p{margin:0}
+  .top .who{font:500 13px/1.4 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#475569}
+  .top h1{margin:10px 0 6px;font:400 clamp(36px,5.4vw,60px)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+  .top .sub{font-size:clamp(16px,1.8vw,19px);color:#475569}
+
+  .stand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ed{position:relative;overflow:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+      min-height:min(560px,62vh);padding:clamp(24px,4vw,52px);text-decoration:none;color:inherit;
+      box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 30px rgba(15,23,42,.08);transition:transform .2s,box-shadow .2s}
+  .ed:hover,.ed:focus-visible{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,23,42,.08),0 18px 40px rgba(15,23,42,.14)}
+  .ed:hover .go,.ed:focus-visible .go{transform:translateX(4px)}
+  .label{font:500 12.5px/1.3 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em}
+  .name{margin:0;line-height:1}
+  .ed p{margin:0;max-width:36ch;font-size:16.5px}
+  .aside{font-size:14.5px!important;opacity:.85}
+  .go{display:inline-flex;align-items:center;gap:10px;width:max-content;margin-top:6px;padding:12px 18px;border-radius:10px;font:600 14px/1 "Geist",sans-serif;transition:transform .2s}
+
+  /* evening edition card: dark paper, blackletter, live weather */
+  .themed{background:radial-gradient(ellipse at 50% 30%,var(--halo,rgba(183,217,245,.08)),transparent 70%),var(--paper,#151E2A);color:var(--ink,#F2EBDD);font-family:"Source Serif 4",Georgia,serif}
+  .themed .label{color:var(--accent,#B7D9F5);font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:.18em}
+  .themed .name{font:400 clamp(44px,5.6vw,76px)/1 "UnifrakturMaguntia",serif;text-shadow:0 0 .7px currentColor}
+  .themed .rule{height:6px;border-top:3px double currentColor;border-bottom:1px solid currentColor;width:min(380px,100%);opacity:.6}
+  .themed .aside{font-style:italic}
+  .themed .go{border:1px solid currentColor;color:inherit;font-family:"Source Serif 4",serif;text-transform:uppercase;letter-spacing:.1em;font-size:13px;border-radius:2px}
+  .themed canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .themed > *:not(canvas){position:relative;z-index:1}
+
+  /* plain card: a preview of the modern résumé */
+  .plain{background:#FFFFFF;border:1px solid #CBD5E1}
+  .plain .label{color:#1D4ED8}
+  .plain .id{display:flex;align-items:center;gap:14px}
+  .plain .id img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid #CBD5E1}
+  .plain .name{font:650 clamp(30px,3.4vw,40px)/1.05 "Geist",sans-serif;letter-spacing:-.025em}
+  .plain .role{font-size:15px;color:#475569;margin-top:2px}
+  .plain .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .plain .chips span{background:#F1F5F9;border-radius:8px;padding:6px 10px;font-size:13.5px;color:#0F172A}
+  .plain .chips b{font-weight:600}
+  .plain .aside{color:#475569}
+  .plain .go{background:#0F172A;color:#fff}
+
+  .foot{text-align:center;padding:clamp(18px,3vw,28px) 0 clamp(24px,4vw,40px);color:#475569;font-size:14.5px}
+  .foot b{color:#0F172A;font-weight:600}
+
+  @media (max-width:760px){.stand{grid-template-columns:1fr}.ed{min-height:0}}
+  @media (prefers-reduced-motion:reduce){.ed,.go{transition:none}}
+  @media (prefers-color-scheme:dark){
+    body{background:#0B1018;color:#F1F5F9}
+    .top .who,.top .sub,.foot{color:#B6C2D2} .foot b{color:#F1F5F9}
+    .ed{box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    a:focus-visible{outline-color:#93C5FD}
+  }
+</style>
+<script>
+  // Dress the evening-edition half in today's edition colours (Pilani time), matching the paper itself.
+  (function(){
+    const ist=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',month:'2-digit',day:'2-digit'}).format(new Date()); // "MM-DD"
+    const m=+ist.slice(0,2), md=ist;
+    let ed=m===12||m<=2?'winter':m<=5?'summer':m<=9?'monsoon':'autumn';
+    if(md>='12-20'&&md<='12-26') ed='christmas';
+    const q=new URLSearchParams(location.search).get('edition'); if(q) ed=q;
+    window.__ed=ed;
+  })();
+</script>
+</head>
+<body>
+  <header class="top">
+    <p class="who">Parul Kumar · AI engineer · Pilani</p>
+    <h1>Two editions on the stand today.</h1>
+    <p class="sub">Same person, same numbers. One of them has weather.</p>
+  </header>
+
+  <main class="stand">
+    <a class="ed themed" href="option-5-broadsheet.html" id="themed" onclick="saveEdition('themed')">
+      <canvas aria-hidden="true"></canvas>
+      <span class="label" id="edLabel">The Evening Edition</span>
+      <h2 class="name">Parul Kumar</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p>An old broadsheet with a portrait that moves, weather that follows the seasons, and strong opinions about fonts.</p>
+      <p class="aside" id="weatherLine">Currently snowing. Bring a scarf.</p>
+      <span class="go">Unfold the paper <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="ed plain" href="option-6-plain.html" onclick="saveEdition('plain')">
+      <span class="label">The Plain Edition</span>
+      <div class="id"><img src="media/avatar-a.jpg" alt="" width="56" height="56"><div><h2 class="name">Parul Kumar</h2><div class="role">AI engineer</div></div></div>
+      <div class="chips"><span><b>0.949</b> vs 0.953 · 4B vs 31B</span><span><b>13/20</b> vs 1/20 · agent tasks</span></div>
+      <p>A clean, modern résumé site. No weather, no blackletter, nothing moves. For people with forty tabs open and a hiring deadline.</p>
+      <p class="aside">Reads in about two minutes.</p>
+      <span class="go">Just the facts, please <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="foot">Can’t decide? <b>Both editions have the same facts.</b> We’ll remember your pick, and you can switch anytime from the top corner.</footer>
+
+<script>
+  // Edition colours, label and a one-line weather report for the evening-edition half.
+  const ED={
+    winter:   {paper:'#151E2A',ink:'#F2EBDD',accent:'#B7D9F5',halo:'rgba(183,217,245,.10)',fx:'snow',fxc:['#F2F6FF','#B7D9F5'],name:'Winter Edition',line:'Currently snowing. Bring a scarf.'},
+    christmas:{paper:'#11261C',ink:'#F5E9D7',accent:'#FF9C9E',halo:'rgba(245,216,160,.13)',fx:'snow',fxc:['#FFFFFF','#F5D8A0'],name:'Christmas Edition',line:'Snowing, with a Santa cap on the masthead. We regret nothing.'},
+    summer:   {paper:'#322419',ink:'#F8E9CD',accent:'#F1BC73',halo:'rgba(241,188,115,.12)',fx:'mote',fxc:['#F1BC73','#E3CCA5'],name:'Hot Weather Edition',line:'Summer in Pilani. The paper is warm to the touch.'},
+    monsoon:  {paper:'#10282D',ink:'#EDEDE0',accent:'#94DDD7',halo:'rgba(148,221,215,.08)',fx:'rain',fxc:['#94DDD7','#B9D2C6'],name:'Monsoon Edition',line:'Currently raining. The portrait has drops on it.'},
+    autumn:   {paper:'#2D1D1B',ink:'#F6E5D2',accent:'#E9A889',halo:'rgba(233,168,137,.08)',fx:'leaf',fxc:['#E9A889','#BB785F','#C88D52'],name:'Autumn Edition',line:'Leaves are falling across the columns.'},
+  };
+  const e=ED[window.__ed]||ED.winter, th=document.getElementById('themed');
+  th.style.setProperty('--paper',e.paper); th.style.setProperty('--ink',e.ink); th.style.setProperty('--accent',e.accent); th.style.setProperty('--halo',e.halo);
+  document.getElementById('edLabel').textContent='The Evening Edition · '+e.name.replace(' Edition','');
+  document.getElementById('weatherLine').textContent=e.line;
+
+  // A little weather, only on the evening-edition half.
+  (function(){
+    const cv=th.querySelector('canvas'), c=cv.getContext('2d');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W,H,P=[];
+    const R=(a,b)=>a+Math.random()*(b-a);
+    const rgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255].join(',')};
+    function mk(init){const p={x:R(0,W),y:init?R(0,H):-10,c:rgb(e.fxc[(Math.random()*e.fxc.length)|0]),ph:R(0,6.3)};
+      if(e.fx==='snow'){p.r=R(1.2,5);p.vy=.25+p.r*.14}
+      if(e.fx==='rain'){p.l=R(12,24);p.vy=R(7,11)}
+      if(e.fx==='mote'){p.r=R(1,2.6);p.vy=-R(.08,.3);if(!init)p.y=H+10}
+      if(e.fx==='leaf'){p.s=R(7,12);p.vy=R(.35,.8);p.rot=R(0,6.3)}
+      return p}
+    function size(){const d=Math.min(devicePixelRatio||1,2);W=th.clientWidth;H=th.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+      P=Array.from({length:Math.round(W*H/7000)},()=>mk(true))}
+    function draw(dt){c.clearRect(0,0,W,H);
+      for(const p of P){p.ph+=.015*dt;p.y+=p.vy*dt;
+        if(e.fx==='snow'){p.x+=Math.sin(p.ph)*.4*dt;c.fillStyle=`rgba(${p.c},.8)`;c.beginPath();c.arc(p.x,p.y,p.r,0,6.3);c.fill()}
+        if(e.fx==='rain'){p.x+=p.vy*.17*dt;c.strokeStyle=`rgba(${p.c},.35)`;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.l*.17,p.y-p.l);c.stroke()}
+        if(e.fx==='mote'){p.x+=Math.sin(p.ph)*.2*dt;c.fillStyle=`rgba(${p.c},${.3+.3*Math.sin(p.ph*2)})`;c.beginPath();c.arc(p.x,p.y,p.r,0,6.3);c.fill()}
+        if(e.fx==='leaf'){p.x+=Math.sin(p.ph)*.9*dt;p.rot+=.02*dt;c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=`rgba(${p.c},.8)`;c.beginPath();c.moveTo(0,-p.s);c.quadraticCurveTo(p.s*.7,0,0,p.s);c.quadraticCurveTo(-p.s*.7,0,0,-p.s);c.fill();c.restore()}
+        if(p.y>H+30||p.y<-30||p.x>W+40) Object.assign(p,mk(false));
+      }}
+    size(); new ResizeObserver(()=>{size(); if(still) draw(0)}).observe(th);
+    if(still){draw(0);return}
+    let last=0,raf=0;
+    const loop=t=>{const dt=last?Math.min(3,(t-last)/16.7):1;last=t;draw(dt);raf=requestAnimationFrame(loop)};
+    raf=requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);last=0}else raf=requestAnimationFrame(loop)});
+  })();
+</script>
+</body>
+</html>
